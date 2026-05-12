@@ -66,10 +66,10 @@ void Player::SetBodyDirection() {
 		if (diffAngle > PI) {
 			diffAngle -= TWO_PI;
 		} else if (diffAngle < -PI) {
-			diffAngle += 2.0f;
+			diffAngle += TWO_PI;
 		}
 
-		worldTransform.rotation_.y += diffAngle * rotationSpeed;
+		worldTransform.rotation_.y += diffAngle * time.rotSpeed;
 	}
 }
 
@@ -91,8 +91,8 @@ void Player::UpdatePlayerRotation() {
 void Player::NormalKick() { 
 	if (ActionCoolTimer <= 0.0f && kickKey) {
 		state = ActionState::Kick;
-		ActionCoolTimer = ActionCoolTime;
-		KickActionTimer = KickActionTime;
+		ActionCoolTimer = time.actionCoolTime;
+		KickActionTimer = time.kickTime;
 	}
 
 	if (ActionCoolTimer > 0.0f) {

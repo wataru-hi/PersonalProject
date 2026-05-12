@@ -3,6 +3,13 @@
 
 #include "GameObject.h"
 
+// 外部ファイル化はせず、ヘッダの構造体で一括管理する
+struct PlayerTuningParam {
+	float actionCoolTime = 1.0f;
+	float kickTime = 0.5f;
+	float rotSpeed = 1.0f;
+};
+
 class Player : public GameObject{
 public:
 	enum class ActionState { 
@@ -39,16 +46,18 @@ private:
 
 	KamataEngine::Vector2 mousePos;
 
+	PlayerTuningParam time;
+
 	float ActionCoolTimer;
-	static inline const float ActionCoolTime = 1.0f;
+	//static inline const float ActionCoolTime = 1.0f;
 	
 	float KickActionTimer;
-	static inline const float KickActionTime = 0.5f;
+	//static inline const float KickActionTime = 0.5f;
 	
 	ActionState state;
 
 	float diffAngle;
-	float rotationSpeed = 1.0f;
+	//float rotationSpeed = 1.0f;
 	float targetRadian;
 
 	std::weak_ptr<KamataEngine::Camera> camera_;
