@@ -4,7 +4,6 @@
 
 #include "GameObject.h"
 
-
 //class Player;
 
 class Ball : public GameObject {
@@ -18,6 +17,17 @@ public:
 	void Update() override;
 
 	void OnCollision(KamataEngine::Vector3 refDir);
+	
+	const KamataEngine::WorldTransform& GetWorldTransform() const { return worldTransform; }
+
+	// 座標だけをサッと取りたい時用のヘルパー
+	const KamataEngine::Vector3& GetPos() const { return worldTransform.translation_; }
+
+	const KamataEngine::Vector3& GetVelocity() const { return velocity_; }
+	const float& GetSize() const { return collisionDistance; }
+
+	// 押し戻し処理などで座標を書き換えたい場合
+	void SetPos(const KamataEngine::Vector3& pos) { worldTransform.translation_ = pos; }
 
 private:
 	void DrawImgui();

@@ -3,9 +3,14 @@
 
 #include "GameObject.h"
 
-
 class Player : public GameObject{
 public:
+	enum class ActionState { 
+		Normal, 
+		Kick, 
+		Wait 
+	};
+
 	Player() {
 	
 	};
@@ -14,19 +19,43 @@ public:
 	void Initialize();
 	void Update() override;
 
+	ActionState GetPlayerState() { return state; }
+
+	float GetTarget() { return diffAngle; }
+
+	void GetCamera(std::weak_ptr<KamataEngine::Camera> camera) { camera_ = camera; }
+
 private:
-	void CheckBodyDirection();
+	void SetBodyDirection();
+
+	void UpdatePlayerRotation();
+
+	void NormalKick();
 
 	void DrawImgui();
 	void CheckKey();
 
-	KamataEngine::Vector2 mousePos;
-	KamataEngine::Vector3 bodyDirection_;
+	KamataEngine::Vector3 playerScale = { 2.0f, 2.0f, 2.0f};
 
-	//float angleRad = 0.0f;
+	KamataEngine::Vector2 mousePos;
+
+	float ActionCoolTimer;
+	static inline const float ActionCoolTime = 1.0f;
+	
+	float KickActionTimer;
+	static inline const float KickActionTime = 0.5f;
+	
+	ActionState state;
+
+	float diffAngle;
+	float rotationSpeed = 1.0f;
+	float targetRadian;
+
+	std::weak_ptr<KamataEngine::Camera> camera_;
 
 	bool upKey;
 	bool downKey;
 	bool leftKey;
 	bool rightKey;
+	bool kickKey;
 };

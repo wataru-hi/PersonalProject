@@ -10,6 +10,8 @@ namespace KamataEngine {
 namespace MathUtility {
 
 const float PI = 3.141592654f;
+const float HALF_PI = 1.570796327f;
+const float TWO_PI = 6.283185307f;
 
 // 単項演算子オーバーロード
 Vector2 operator+(const Vector2& v);
@@ -20,6 +22,8 @@ Vector2& operator+=(Vector2& lhv, const Vector2& rhv);
 Vector2& operator-=(Vector2& lhv, const Vector2& rhv);
 Vector2& operator*=(Vector2& v, float s);
 Vector2& operator/=(Vector2& v, float s);
+
+
 
 // 零ベクトルを返す
 const Vector2 Vector2Zero();
@@ -119,6 +123,9 @@ inline float Length(const Vector3& vec);
 /// <param name="vec">対象のベクトル</param>
 /// <returns>正規化されたベクトル</returns>
 inline Vector3 Normalize(const Vector3& vec);
+
+// マウス座標をワールド空間のグラウンド平面に投影する
+Vector3 ScreenToWorld(Vector2 mousePos, const Matrix4x4& view, const Matrix4x4& proj, float screenW, float screenH);
 
 } // namespace MathUtility
 

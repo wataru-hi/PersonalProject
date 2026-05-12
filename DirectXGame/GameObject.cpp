@@ -14,7 +14,6 @@ void GameObject::Update() {
 }
 
 void GameObject::Draw(const KamataEngine::Camera& camera) {
-	// ※Model::Drawの仕様が const Camera& を受け取れる前提です
 	model->Draw(worldTransform, camera);
 }
 void GameObject::SetVelocity(Vector3 vel) { velocity_ = vel; }

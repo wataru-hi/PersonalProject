@@ -22,10 +22,14 @@ public:
 private:
 	void CheckCollision();
 
-	KamataEngine::Camera* camera;
+	std::shared_ptr<KamataEngine::Camera> camera;
+
+	KamataEngine::Vector3 cameraTranslation = {0.0f, 50.0, 0.0f};
+	KamataEngine::Vector3 cameraRoation = {1.57f, 0.0, 0.0f};
 
 	std::shared_ptr<Player> player_;
 	std::shared_ptr<Ball> ball_;
 
-	std::list<std::shared_ptr<GameObject>>GameObjects;
+	std::vector<std::shared_ptr<GameObject>> gameObjects;
+	//std::shared_ptr<StageManager> stageManager;
 };

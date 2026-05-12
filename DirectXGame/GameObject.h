@@ -16,6 +16,8 @@ public:
 	void Draw(const KamataEngine::Camera& camera);
 
 	KamataEngine::Vector3 const GetTranslation() { return worldTransform.translation_; }
+	KamataEngine::Vector3 const GetRotation() { return worldTransform.rotation_; }
+	
 	void SetTranslation(KamataEngine::Vector3 translation) { worldTransform.translation_ = translation; }
 	//void SetTranslation(KamataEngine::Vector3 vel);
 	void SetVelocity(KamataEngine::Vector3 vel);
@@ -29,6 +31,8 @@ protected:
 
 	std::unique_ptr<KamataEngine::Model> model;
 	KamataEngine::WorldTransform worldTransform;
+
+	const float flameTime = 1.0f / 60.0f;
 
 	KamataEngine::Vector3 velocity_;
 	float moveSpeed = 0.3f;
