@@ -3,7 +3,7 @@
 
 #include "GameObject.h"
 
-// 外部ファイル化はせず、ヘッダの構造体で一括管理する
+// アクションタイマーを別でまとめた
 struct PlayerTuningParam {
 	float actionCoolTime = 1.0f;
 	float kickTime = 0.5f;
