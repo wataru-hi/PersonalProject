@@ -74,6 +74,3 @@ void GameScene::CheckCollision() {
 		}
 	}
 }
-
-
-
